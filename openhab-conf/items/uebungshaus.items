@@ -1,0 +1,30 @@
+// Übungshaus zum Buch "openhab-replay": nur virtuelle Items, kein Gerät wird geschaltet
+Group                    gHaus           "Übungshaus"
+Group:Switch:OR(ON,OFF)  gLichter        "Lichter"                      (gHaus)
+Group:Contact:OR(OPEN,CLOSED) gFenster   "Fenster [%s]"                 (gHaus)
+Group                    gEnergie        "Energie"                      (gHaus)
+Group                    gPrivat         "Private Daten"                (gHaus)
+
+// Energie
+Number:Power   PV_Leistung            "PV-Leistung [%.0f W]"            (gEnergie)
+Switch         Wallbox_Freigabe       "Wallbox laden"                   (gEnergie)
+
+// Wohnzimmer
+Number:Temperature Wohnzimmer_Temperatur "Temperatur [%.1f °C]"         (gHaus)
+Contact        Wohnzimmer_Fenster     "Fenster [%s]"                    (gFenster)
+Switch         Wohnzimmer_Licht       "Licht"                           (gLichter)  ["Switch"]
+Dimmer         Wohnzimmer_Dimmer      "Stehlampe [%d %%]"               (gLichter)
+Player         Wohnzimmer_Musik       "Musik"                           (gHaus)
+Rollershutter  Wohnzimmer_Rollladen   "Rollladen [%d %%]"               (gHaus)
+
+// Flur
+Switch         Flur_Bewegung          "Bewegung"                        (gHaus)
+Switch         Flur_Licht             "Flurlicht"                       (gLichter)
+
+// Private Daten: gehören in keine Aufnahme, die man weitergibt
+Switch         Anwesenheit_Anna       "Anna zu Hause"                   (gPrivat)
+String         Tuer_Code              "Letzter Türcode"                 (gPrivat)
+
+// Die beiden Items aus dem Formatkapitel
+Switch         testSwitch             "Schalter"
+Player         testPlayer             "Player"

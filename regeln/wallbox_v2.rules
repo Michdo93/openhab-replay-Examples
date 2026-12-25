@@ -1,0 +1,11 @@
+rule "Wallbox"
+when
+    Item PV_Leistung changed
+then
+    val leistung = (PV_Leistung.state as QuantityType<Power>).toUnit("W").doubleValue
+    if (leistung > 2000 && Wallbox_Freigabe.state != ON) {
+        Wallbox_Freigabe.sendCommand(ON)
+    } else if (leistung < 500 && Wallbox_Freigabe.state != OFF) {
+        Wallbox_Freigabe.sendCommand(OFF)
+    }
+end

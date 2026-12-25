@@ -1,0 +1,6 @@
+{
+  "seed": 7,
+  "undef": 0.3,
+  "jitterMs": 400,
+  "items": ["PV_Leistung"]
+}

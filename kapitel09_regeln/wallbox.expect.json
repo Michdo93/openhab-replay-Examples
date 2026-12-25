@@ -1,0 +1,10 @@
+{
+  "expect": [
+    {"item": "Test_Wallbox_Freigabe", "command": "ON",  "count": 1,
+     "comment": "einmal einschalten, obwohl zwei Wolken durchziehen"},
+    {"item": "Test_Wallbox_Freigabe", "command": "OFF", "count": 1, "after": 40000,
+     "comment": "einmal ausschalten, und zwar erst am Abend"},
+    {"item": "Test_Wallbox_Freigabe", "state": "OFF",
+     "comment": "am Ende des Tages ist aus"}
+  ]
+}

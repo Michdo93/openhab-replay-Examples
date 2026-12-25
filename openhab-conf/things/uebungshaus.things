@@ -1,0 +1,2 @@
+// Braucht das Network Binding (Main UI: Add-on Store); prüft nur den eigenen Rechner
+Thing network:pingdevice:rechner "Dieser Rechner" [ hostname="127.0.0.1", refreshInterval=5000 ]

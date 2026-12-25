@@ -1,0 +1,6 @@
+{
+  "expect": [
+    {"item": "Test_Wallbox_Freigabe", "state": "OFF",
+     "comment": "ohne Messwert darf das Auto nicht laden"}
+  ]
+}

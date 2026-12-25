@@ -1,0 +1,3 @@
+Items {
+    gEnergie*, Wohnzimmer_Temperatur : strategy = everyChange
+}

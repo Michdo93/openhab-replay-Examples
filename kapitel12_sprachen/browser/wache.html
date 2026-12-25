@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Wache</title>
+<pre id="ausgabe"></pre>
+<script src=
+  "https://cdn.jsdelivr.net/gh/Michdo93/js-openhab-rest-client@main/openhab.min.js"></script>
+<script type="module">
+  const { OpenHABClient, Items, ItemEvents, iterSSEEvents } = window.openHAB;
+  const ausgabe = document.getElementById("ausgabe");
+  const zeige = text => { ausgabe.textContent += text + "\n"; };
+
+  const adresse = new URLSearchParams(location.search).get("openhab")
+                  ?? "http://127.0.0.1:8099";
+  const client = new OpenHABClient(adresse);
+  await client.ready;
+  const items = new Items(client);
+  zeige("Licht: " + await items.getItemState("Wohnzimmer_Licht"));
+
+  const stream = await new ItemEvents(client).ItemStateChangedEvent("Wohnzimmer_*");
+  await items.sendCommand("Wohnzimmer_Dimmer", "30");
+  let nummer = 0;
+  for await (const { topic, payload } of iterSSEEvents(stream)) {
+    zeige(`${topic.split("/")[2]}: ${payload.oldValue} -> ${payload.value}`);
+    if (++nummer === 5) break;
+  }
+</script>
+</html>

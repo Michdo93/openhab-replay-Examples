@@ -1,0 +1,13 @@
+var Timer flurTimer = null
+
+rule "Flurlicht bei Bewegung"
+when
+    Item Flur_Bewegung changed to ON
+then
+    Flur_Licht.sendCommand(ON)
+    flurTimer?.cancel()
+    flurTimer = createTimer(now.plusSeconds(5), [|
+        Flur_Licht.sendCommand(OFF)
+        flurTimer = null
+    ])
+end

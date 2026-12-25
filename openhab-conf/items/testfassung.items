@@ -1,0 +1,5 @@
+// Von werkzeuge/testfassung.py erzeugt - nicht von Hand ändern
+Number:Power   Test_PV_Leistung
+Switch         Test_Wallbox_Freigabe
+Switch         Test_Flur_Bewegung
+Switch         Test_Flur_Licht

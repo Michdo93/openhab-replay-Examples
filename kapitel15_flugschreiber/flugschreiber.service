@@ -1,0 +1,16 @@
+[Unit]
+Description=Flugschreiber fuer openHAB
+After=network-online.target openhab.service
+Wants=network-online.target
+
+[Service]
+User=flugschreiber
+EnvironmentFile=/etc/flugschreiber.env
+StateDirectory=flugschreiber
+WorkingDirectory=/opt/flugschreiber
+ExecStart=/opt/flugschreiber/.venv/bin/python flugschreiber.py /var/lib/flugschreiber
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

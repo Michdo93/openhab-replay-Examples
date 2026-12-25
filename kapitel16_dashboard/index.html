@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übungshaus</title>
+<style>
+  body { font: 16px system-ui, sans-serif; background: #f4f4f4; margin: 2rem; color: #2b2b2b; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
+  button { font: inherit; text-align: left; border: 0; border-radius: .6rem; padding: 1rem;
+           background: white; border-left: .4rem solid #d9d9d9; }
+  button.an { border-color: #ff6600; }
+  strong { display: block; font-size: 1.6rem; }
+</style>
+<h1>Übungshaus</h1>
+<main></main>
+<script src=
+  "https://cdn.jsdelivr.net/gh/Michdo93/js-openhab-rest-client@main/openhab.min.js"></script>
+<script type="module">
+  const { OpenHABClient, Items, ItemEvents, iterSSEEvents } = window.openHAB;
+  const adresse = new URLSearchParams(location.search).get("openhab")
+                  ?? "http://127.0.0.1:8099";
+  const zeigen = ["PV_Leistung", "Wallbox_Freigabe", "Wohnzimmer_Temperatur",
+                  "Wohnzimmer_Fenster", "Wohnzimmer_Licht", "Flur_Licht"];
+
+  const client = new OpenHABClient(adresse);
+  await client.ready;
+  const items = new Items(client);
+  const kacheln = {};
+
+  function zeige(name, zustand) {
+    kacheln[name].querySelector("strong").textContent = zustand;
+    kacheln[name].classList.toggle("an", ["ON", "OPEN"].includes(zustand));
+  }
+
+  const stream = await new ItemEvents(client).ItemStateChangedEvent("*");  // abonnieren …
+  for (const name of zeigen) {
+    const item = await items.getItem(name);                  // … dann lesen
+    const kachel = kacheln[name] = document.createElement("button");
+    const titel = item.label.replace(/\s*\[.*\]/, "");
+    kachel.append(titel, document.createElement("strong"));
+    if (item.type === "Switch") {
+      const istAn = () => kachel.classList.contains("an");
+      kachel.onclick = () => items.sendCommand(name, istAn() ? "OFF" : "ON");
+    }
+    document.querySelector("main").append(kachel);
+    zeige(name, item.state);
+  }
+  for await (const { topic, payload } of iterSSEEvents(stream)) {
+    const name = topic.split("/")[2];
+    if (kacheln[name]) zeige(name, payload.value);
+  }
+</script>
+</html>
