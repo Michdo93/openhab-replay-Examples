@@ -51,7 +51,7 @@ pytest kapitel14_tests
 | `kapitel13_connect` | Ladesteuerung, die mit Aufnahme und openHAB läuft |
 | `kapitel14_tests` | Tests auf drei Stufen |
 | `kapitel15_flugschreiber` | dauerhaft aufzeichnen, systemd-Dienst |
-| `kapitel16_dashboard` | Dashboard im Browser |
+| `kapitel16_dashboard` | Dashboard im Browser (am echten openHAB: Datei nach `html` kopieren und `/static/index.html?openhab=http://openhab:8080` öffnen; CORS allein genügt nicht, weil openHAB es für `/rest/events` nicht freigibt) |
 | `kapitel17_auswertung` | Kennzahlen, Schwellen vergleichen |
 
 Die Client-Bibliotheken für `kapitel12_sprachen`: [Übersicht](https://github.com/Michdo93/openHAB-REST-API-Client-Libraries). Node.js: `npm install nodejs-openhab-rest-client`, C und C++: `cmake -B build && cmake --build build`, C#: `dotnet run`.
